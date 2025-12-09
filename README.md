@@ -1,7 +1,63 @@
 # ChallengeClinicalQA
 Repo for the paper [Benchmarking Large Language Models on Answering and Explaining Challenging Medical Questions](https://arxiv.org/pdf/2402.18060.pdf)
 
-### Datasets
+## 🚀 New: AWS Bedrock Model Evaluation
+
+This repository now includes tools for evaluating AWS Bedrock models (Amazon Nova, Anthropic Claude, Mistral) on challenging medical QA datasets.
+
+**Quick Start:**
+```bash
+# Install dependencies
+pip install -r requirements.txt
+
+# Configure AWS credentials (see AWS_SETUP.md)
+export AWS_ACCESS_KEY_ID="your-key"
+export AWS_SECRET_ACCESS_KEY="your-secret"
+export AWS_DEFAULT_REGION="us-east-1"
+
+# Test configuration
+python test_aws_config.py
+
+# Run evaluation
+python -c "
+from evaluation import ModelEvaluator
+evaluator = ModelEvaluator()
+results = evaluator.run_evaluation(
+    model_id='amazon.nova-lite-v1:0',
+    dataset_name='medbullets',
+    sample_size=10
+)
+print(f\"Accuracy: {results['metrics']['accuracy']:.2%}\")
+"
+```
+
+**Or use the Jupyter notebook:**
+```bash
+jupyter notebook benchmark.ipynb
+```
+
+📚 **Documentation:**
+- [QUICKSTART.md](QUICKSTART.md) - Quick examples and common usage patterns
+- [AWS_SETUP.md](AWS_SETUP.md) - AWS configuration and credentials setup
+
+**Key Features:**
+- ✅ Support for Amazon Nova (Micro, Lite, Pro) models
+- ✅ Support for Anthropic Claude models with extended thinking mode
+- ✅ Support for Mistral models
+- ✅ Modular design for easy model comparison
+- ✅ Automatic result tracking and visualization
+- ✅ Error handling and retry logic
+- ✅ Cost-efficient batch processing
+
+**Available Modules:**
+- `bedrock_models.py` - Model invocation with unified API
+- `dataset_loader.py` - Load and prepare datasets
+- `evaluation.py` - Run evaluations and compute metrics
+- `benchmark.ipynb` - Interactive Jupyter notebook
+
+---
+
+## Datasets
 - [Medbullets](https://github.com/HanjieChen/ChallengeClinicalQA/tree/main/medbullets)
 - [JAMA Clinical Challenge](https://jamanetwork.com/collections/44038/clinical-challenge)
 

@@ -2,3 +2,10 @@ cloudscraper
 pandas
 beautifulsoup4
 tqdm
+boto3
+botocore
+jupyter
+jupyterlab
+matplotlib
+seaborn
+numpy
